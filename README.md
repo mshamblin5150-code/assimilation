@@ -58,7 +58,7 @@ The final examination is [Harnessing the Omega Particle](docs/CHAD-HARNESSING-TH
 
 **Ready to take a ticket through implementation?** [Follow one issue from triage to a reviewed PR and main](docs/CHAD-ISSUE-TO-MAIN.md), with a disposable worktree rehearsal and safe cleanup gates.
 
-**Running a long-lived drone on a Mac?** [Making the Roommate Do His Own Fucking Dishes](docs/roommate-cleanup/README.md) shows how to review staging after a verified push and keep removal under the operator's approval.
+**Tired of cleaning up after an agent?** [Making the Roommate Do His Own Fucking Dishes](docs/roommate-cleanup/README.md) shows how to reclaim staging space after a verified push under a standing approval.
 
 **Continuing a long task?** [Practice context checkpoints and a fresh-task handoff](docs/CHAD-CONTEXT-HANDOFF.md), then learn how to transfer coordinator ownership without restarting the team.
 

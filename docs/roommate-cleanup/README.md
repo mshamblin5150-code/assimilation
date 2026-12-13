@@ -1,15 +1,15 @@
 # Making the Roommate Do His Own Fucking Dishes
 
-I was running drones on a Mac Studio with limited memory. I needed the work to
-keep moving without having to sort through yesterday's builds by hand.
-First I had to name what we could reclaim. Old wheels, build directories,
-test outputs, and source snapshots take up disk space. A running model or VM
-uses RAM. This lesson addresses staging on disk. Memory pressure calls for
-looking at the processes using RAM and deciding which work can stop.
+I kept finding builds, wheels, old checkout snapshots, and test output after
+the agent that made them had moved on. Give the agent another terabyte and it
+has another terabyte to leave behind.
 
-The drone already knew which work it had done, which revision it had pushed,
-and what its next test needed. I wanted it to use that knowledge while it
-still had it.
+I wanted the space back. The agent already knew what it made, what it pushed,
+and what tomorrow's test still needed. It could clean up its own work area
+while it still knew which files mattered. Any agent that writes staging to
+disk can use the same rule, on any host its runner and cleanup tool support.
+A build takes disk space. A running process uses RAM. This job is to reclaim
+the disk space.
 
 ## The checkpoint
 
@@ -43,17 +43,58 @@ keeps the runner from repeating the command at that receipt path. The report
 can be rebuilt after the original operation is reconciled. A second push
 proves a second push.
 
+## Give the agent the order once
+
+For a long-running ticket, I can give standing approval in the ticket handoff.
+
+> On this ticket, after each verified push, review the staging you produced
+> on the owning host. I approve unattended removal of this ticket's released
+> build packages under its recorded staging root. Keep active and paused work,
+> the latest verified candidate, evidence, and anything with an unresolved
+> hold. Run the removal step when something qualifies. Tell me exactly what
+> came out and how much space you recovered.
+
+The agent records that scope and configures the owning host's policy with
+`allow_apply: true` and `allow_push_cleanup: true`. Those switches implement
+the standing approval. The agent still has to decide which reported paths
+are inside that approval.
+
+1. Take the [push report](receipt.example.json). It shows one eligible
+   package. The old log was open. The current build and evidence are protected.
+2. Prepare the [approved policy](policy.apply.example.json) and a separate
+   [apply checkpoint](checkpoint.apply.example.json) using the real host,
+   paths, remote and revision. Keep only `old-package.bin` as a candidate.
+   Carry over the protected paths and add `old-test.log`. Even if the log
+   closed while the agent read the report, it stays out of this apply.
+3. From the owning host, point `HOME_REPO` at the authorized Home checkout.
+   Run the following from the private evidence directory with the actual
+   `approved-policy.json` and `apply-checkpoint.json` files.
+
+   ```sh
+   python "$HOME_REPO/tools/staging_cleanup.py" clean --policy approved-policy.json --manifest apply-checkpoint.json --event push --apply
+   ```
+
+4. Save the command's JSON as the removal receipt. Check `mode: apply`,
+   `removed_files: 1`, and the exact path. Confirm the package is absent
+   and the log, build, and evidence survive. Compare free space on the owning
+   filesystem before and after. The receipt's allocated-byte estimate and
+   measured free-space change describe different observations.
+
+The hook can leave the report and finish its part. The agent has the standing
+approval to take the next step. That is the part that gets the dishes done.
+
 ## What I expect to see
 
 > Pushed the ticket branch and verified its tip. One old package is eligible
 > for cleanup. The current build and the evidence are protected. The
 > checkpoint removed zero files. Continuing the ticket.
 
-After approved removal, I expect the actual files removed and the space
-recovered. If a path is open, the name and the hold are enough for the next
-review. I do not need a new approval prompt after every push. At closeout,
-approval for files, the local branch, and the remote task branch are separate
-choices. The merge destination stays protected.
+> With standing approval, I removed `old-package.bin`. The receipt shows
+> one removal. The open log and latest build are still there. I recorded the
+> free-space change on the owning filesystem. Continuing the ticket.
+
+At closeout, approval for files, the local branch, and the remote task branch
+are separate choices. The merge destination stays protected.
 
 ## Files to read
 
@@ -65,6 +106,9 @@ host key, and Git revisions are placeholders.
 | [Policy](policy.example.json) | The owning host, project checkout, staging root, trusted origin, and both apply switches. |
 | [Checkpoint](checkpoint.example.json) | The published tip, released package, current candidate, and protected evidence. The canned artifact contains the three bytes `abc`. |
 | [Receipt](receipt.example.json) | One eligible file, zero removals, and the reason for holding an open output. |
+| [Approved policy](policy.apply.example.json) | Both unattended apply switches for this example ticket. |
+| [Apply checkpoint](checkpoint.apply.example.json) | The single approved package and the held log carried into protection. |
+| [Removal receipt](receipt.apply.example.json) | One package removed. The open log does not enter the apply decisions. |
 
 In an authorized Home checkout, read these implementation files alongside the
 examples.
