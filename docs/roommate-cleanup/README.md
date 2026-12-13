@@ -66,18 +66,26 @@ are inside that approval.
    paths, remote and revision. Keep only `old-package.bin` as a candidate.
    Carry over the protected paths and add `old-test.log`. Even if the log
    closed while the agent read the report, it stays out of this apply.
-3. From the owning host, point `HOME_REPO` at the authorized Home checkout.
-   Run the following from the private evidence directory with the actual
-   `approved-policy.json` and `apply-checkpoint.json` files.
+3. Measure free space on the staging filesystem before apply. Substitute
+   the task's actual staging root, and save the number with the report.
 
-   ```sh
-   python "$HOME_REPO/tools/staging_cleanup.py" clean --policy approved-policy.json --manifest apply-checkpoint.json --event push --apply
+   ```text
+   python -c "import shutil, sys; print(shutil.disk_usage(sys.argv[1]).free)" "ABSOLUTE_STAGING_ROOT"
    ```
 
-4. Save the command's JSON as the removal receipt. Check `mode: apply`,
+4. Run apply on the owning host with Python 3.11 or newer. Apply also requires
+   `lsof` on macOS, Linux, and WSL. From the private evidence directory, use
+   the actual `approved-policy.json` and `apply-checkpoint.json` files and the
+   absolute path to Home's `tools/staging_cleanup.py`.
+
+   ```text
+   python "ABSOLUTE_HOME_CLEANUP_SCRIPT" clean --policy approved-policy.json --manifest apply-checkpoint.json --event push --apply
+   ```
+
+5. Save the command's JSON as the removal receipt. Check `mode: apply`,
    `removed_files: 1`, and the exact path. Confirm the package is absent
-   and the log, build, and evidence survive. Compare free space on the owning
-   filesystem before and after. The receipt's allocated-byte estimate and
+   and the log, build, and evidence survive. Run the free-space check again
+   and record the difference. The receipt's allocated-byte estimate and
    measured free-space change describe different observations.
 
 The hook can leave the report and finish its part. The agent has the standing
