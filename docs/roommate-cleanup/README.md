@@ -20,8 +20,9 @@ consumers. The two paths can have similar names and very different futures.
 1. Record the older package as released after its last consumer finishes.
    Keep the current build, latest verified candidate, evidence, active and
    paused work, and recovery inputs in the protected set. Record the intended commit before pushing.
-2. Pass the selected push through Home's launcher on the host that owns the
-   staging. The runner reads the task's policy and manifest. Git must succeed,
+2. On the host that owns staging, route the selected push through an
+   authorized Home launcher that has the cleanup checkpoint wired. The
+   runner reads the task's policy and manifest. Git must succeed,
    then the hook reads the remote branch back and verifies the exact commit.
 3. Write one report to the ticket's evidence directory. The report marks
    eligible files and records what was held. The push path leaves both the
@@ -30,6 +31,8 @@ consumers. The two paths can have similar names and very different futures.
    in, build a separate apply manifest from the report and approval. In the
    example, select only `old-package.bin`. Keep the current build, evidence,
    and `old-test.log` protected even if the log closes after the report.
+   If a candidate groups a directory, identify the approved files from the
+   task's output records and protect each deferred file inside that directory.
    Check the removal receipt and measure the space recovered. Save branch decisions
    for closeout.
 
