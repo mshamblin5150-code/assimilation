@@ -15,7 +15,8 @@ still had it.
 
 Say a drone is working a ticket in a second repository. It still needs its
 current build for tomorrow's validation. An older, sealed package is free of
-consumers. The two paths can have similar names and very different futures.
+consumers. Its seal is the file hash the drone saved before release. The two
+paths can have similar names and very different futures.
 
 1. Record the older package as released after its last consumer finishes.
    Keep the current build, latest verified candidate, evidence, active and
@@ -88,7 +89,7 @@ to work through the retry and reconciliation path.
 
 Use [Prove It Works](../../upstream/pstack/skills/principle-prove-it-works/SKILL.md)
 to check the actual remote tip, the report, and the bytes of a protected
-canary. Repeat through the owning runner on macOS, Linux, Windows, or WSL
+sample file. Repeat through the owning runner on macOS, Linux, Windows, or WSL
 before claiming that environment is covered. A direct hook test shows what
 the hook does. A launcher test shows the hook actually gets called.
 
