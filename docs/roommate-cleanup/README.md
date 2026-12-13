@@ -18,8 +18,8 @@ current build for tomorrow's validation. An older, sealed package is free of
 consumers. The two paths can have similar names and very different futures.
 
 1. Record the older package as released after its last consumer finishes.
-   Keep the current build, evidence, active and paused work, and recovery
-   inputs in the protected set. Record the intended commit before pushing.
+   Keep the current build, latest verified candidate, evidence, active and
+   paused work, and recovery inputs in the protected set. Record the intended commit before pushing.
 2. Pass the selected push through Home's launcher on the host that owns the
    staging. The runner reads the task's policy and manifest. Git must succeed,
    then the hook reads the remote branch back and verifies the exact commit.
@@ -27,8 +27,10 @@ consumers. The two paths can have similar names and very different futures.
    eligible files and records what was held. The push path leaves both the
    files and the branches in place.
 4. If I approved unattended cleanup for this ticket and its host policy opts
-   in, run a separate apply for the approved, released files. Check the
-   removal receipt and measure the space recovered. Save branch decisions
+   in, build a separate apply manifest from the report and approval. In the
+   example, select only `old-package.bin`. Keep the current build, evidence,
+   and `old-test.log` protected even if the log closes after the report.
+   Check the removal receipt and measure the space recovered. Save branch decisions
    for closeout.
 
 If the push succeeds and writing the receipt fails, find out what the remote
