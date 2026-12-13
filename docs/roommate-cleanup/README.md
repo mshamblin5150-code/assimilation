@@ -11,6 +11,10 @@ disk can use the same rule, on any host its runner and cleanup tool support.
 A build takes disk space. A running process uses RAM. This job is to reclaim
 the disk space.
 
+## Use the cleanup skill
+
+Start with the [Agent Work Cleanup skill](agent-work-cleanup/SKILL.md). It gives the drone the checkpoint and approval rules; this lesson shows them in a worked example. The public skill does not install or authorize Home’s cleanup tools.
+
 ## The checkpoint
 
 Say a drone is working a ticket in a second repository. It still needs its
