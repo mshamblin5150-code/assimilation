@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "host": "linux:fixture",
+  "root": "/example/ticket-42/staging",
+  "repository": "/example/checkout",
+  "remote_url": "https://example.invalid/sample/robot.git",
+  "branch": "task-42",
+  "allow_apply": true,
+  "allow_push_cleanup": true
+}

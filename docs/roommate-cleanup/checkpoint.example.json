@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "host": "linux:fixture",
+  "published": "2222222222222222222222222222222222222222",
+  "protected": [
+    "/example/checkout",
+    "/example/ticket-42/staging/current-build",
+    "/example/ticket-42/evidence"
+  ],
+  "candidates": [
+    {
+      "path": "/example/ticket-42/staging/old-package.bin",
+      "revision": "1111111111111111111111111111111111111111",
+      "kind": "artifacts",
+      "released": true,
+      "seal": {
+        ".": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+      }
+    },
+    {
+      "path": "/example/ticket-42/staging/old-test.log",
+      "revision": "1111111111111111111111111111111111111111",
+      "kind": "artifacts",
+      "released": true,
+      "seal": {
+        ".": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ]
+}

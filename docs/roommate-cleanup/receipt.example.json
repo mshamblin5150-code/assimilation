@@ -1,0 +1,26 @@
+{
+  "mode": "report",
+  "event": "push",
+  "decisions": [
+    {
+      "path": "/example/ticket-42/staging/old-package.bin",
+      "eligible_files": 1,
+      "removed_files": 0,
+      "logical_bytes": 3,
+      "allocated_bytes": 4096,
+      "held_files": 0,
+      "reason": "Verified released files."
+    },
+    {
+      "path": "/example/ticket-42/staging/old-test.log",
+      "eligible_files": 0,
+      "removed_files": 0,
+      "logical_bytes": 0,
+      "allocated_bytes": 0,
+      "held_files": 0,
+      "reason": "Candidate has open files."
+    }
+  ],
+  "local_branch": null,
+  "github_branch": null
+}
